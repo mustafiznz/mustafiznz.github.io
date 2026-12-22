@@ -270,14 +270,31 @@ const tl=r=>r.map(x=>`<div><span>${x[0]}</span><div><strong>${x[1]}</strong>${x[
 $('#tl').innerHTML='<h3>Work</h3>'+tl(J)+'<h3>Study</h3>'+tl(E)+tl([['2026','Professional Barista Course and Latte Art','Sylhet Specialty Coffee Academy']]);
 $('#fq').innerHTML=F.map((f,i)=>`<details ${i?'':'open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 }</script>
-<section class="band" id="reviews"><div class="in">
+<style>
+#reviews h2{margin-bottom:8px}
+#reviews .lead{color:var(--mute);margin-bottom:24px}
+#reviews .box{max-width:720px;margin:0 auto;text-align:left}
+#reviews .form{padding:24px;border:1px solid rgba(0,106,137,.6);border-radius:16px;background:rgba(0,106,137,.12)}
+#reviews input,#reviews textarea{display:block;width:100%;margin-bottom:14px;padding:14px 16px;font:inherit;color:var(--ink);background:transparent;border:1px solid rgba(0,106,137,.8);border-radius:10px}
+#reviews textarea{resize:vertical}
+#reviews input:focus,#reviews textarea:focus{outline:2px solid #006A89;outline-offset:2px}
+#reviews .btn{background:#006A89;color:#fff;border-radius:10px}
+#reviews .btn:hover{background:#003F5D}
+#rMsg{margin-top:12px}
+#rList p{margin-top:16px;padding:18px 20px;border-left:4px solid #006A89;border-radius:10px;background:rgba(0,106,137,.12);overflow-wrap:anywhere}
+</style>
+<section class="band" id="reviews"><div class="in"><div class="box">
   <h2>Reviews</h2>
-  <p><input id="rName" placeholder="Your name" maxlength="60"></p>
-  <p><textarea id="rText" placeholder="Your comment" maxlength="600" rows="4" style="width:100%"></textarea></p>
-  <button class="btn" id="rSend" style="border:1px solid">Post review</button>
-  <p id="rMsg"></p>
+  <p class="lead">Worked or studied with me? Leave a short comment.</p>
+  <div class="form">
+    <input id="rName" placeholder="Your name" aria-label="Your name" maxlength="60">
+    <textarea id="rText" placeholder="Your comment" aria-label="Your comment" maxlength="600" rows="4"></textarea>
+    <button class="btn" id="rSend">Post review</button>
+    <p id="rMsg"></p>
+  </div>
   <div id="rList"></div>
-</div></section>
+</div></div></section>
+<script>document.querySelector("footer")?.before(document.getElementById("reviews"));</script>
 <script>
 (() => {
   const URL_ = "https://jbjfnooynjlsuztdawbf.supabase.co";
