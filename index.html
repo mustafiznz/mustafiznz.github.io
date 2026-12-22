@@ -269,4 +269,40 @@ $('#fl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 const tl=r=>r.map(x=>`<div><span>${x[0]}</span><div><strong>${x[1]}</strong>${x[2]}${x[3]?`<p>${x[3]}</p>`:''}</div></div>`).join('');
 $('#tl').innerHTML='<h3>Work</h3>'+tl(J)+'<h3>Study</h3>'+tl(E)+tl([['2026','Professional Barista Course and Latte Art','Sylhet Specialty Coffee Academy']]);
 $('#fq').innerHTML=F.map((f,i)=>`<details ${i?'':'open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
-}</script></body></html>
+}</script>
+<section class="band" id="reviews"><div class="in">
+  <h2>Reviews</h2>
+  <p><input id="rName" placeholder="Your name" maxlength="60"></p>
+  <p><textarea id="rText" placeholder="Your comment" maxlength="600" rows="4" style="width:100%"></textarea></p>
+  <button class="btn" id="rSend" style="border:1px solid">Post review</button>
+  <p id="rMsg"></p>
+  <div id="rList"></div>
+</div></section>
+<script>
+(() => {
+  const URL_ = "https://jbjfnooynjlsuztdawbf.supabase.co";
+  const KEY = "sb_publishable_ZBxBhfBQ0_4nLSW3rKCdMA_LZZ-NYlc";
+  const api = URL_ + "/rest/v1/reviews";
+  const $ = id => document.getElementById(id);
+  async function load() {
+    const res = await fetch(api + "?select=name,comment&order=created_at.desc", {headers: {apikey: KEY}});
+    if (!res.ok) return;
+    $("rList").replaceChildren(...(await res.json()).map(r => {
+      const p = document.createElement("p");
+      p.textContent = r.name + ": " + r.comment;
+      return p;
+    }));
+  }
+  $("rSend").onclick = async () => {
+    const name = $("rName").value.trim(), comment = $("rText").value.trim();
+    if (!name || !comment) { $("rMsg").textContent = "Please fill in both boxes."; return; }
+    const res = await fetch(api, {method: "POST",
+      headers: {apikey: KEY, "Content-Type": "application/json"},
+      body: JSON.stringify({name, comment})});
+    $("rMsg").textContent = res.ok ? "Thank you!" : "Could not post. Try again.";
+    if (res.ok) { $("rText").value = ""; load(); }
+  };
+  load();
+})();
+</script>
+</body></html>
